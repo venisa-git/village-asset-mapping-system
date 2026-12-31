@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Village Asset Mapping System – Moodbidri</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Village Asset Mapping System</h1>
+  <p>Find roads, schools, hospitals, water sources and community places in Moodbidri.</p>
+</header>
+
+<main>
+  <aside>
+    <input id="search" type="search" placeholder="Search by name or type" aria-label="Search assets">
+    <select id="filter" aria-label="Filter by category">
+      <option value="All">All categories</option>
+      <option>Natural</option><option>Physical</option><option>Social</option><option>Road</option>
+    </select>
+    <div id="stats"></div>
+    <ul id="list"></ul>
+  </aside>
+  <div id="map"></div>
+</main>
+
+<section>
+  <h2>Add a new location</h2>
+  <p>Click the map at the place, or use GPS. For a road, choose Road and click several points along it.</p>
+  <form id="form">
+    <input id="name" placeholder="Name" required>
+    <select id="category"><option>Natural</option><option>Physical</option><option>Social</option><option>Road</option></select>
+    <input id="details" placeholder="Details (landmark, timings)">
+    <input id="coords" placeholder="Coordinates: click the map" readonly>
+    <button type="button" id="gps">Use my location</button>
+    <button type="button" id="clear">Clear points</button>
+    <button type="submit">Submit for verification</button>
+  </form>
+</section>
+
+<section>
+  <h2>Admin review</h2>
+  <button id="login">Admin login</button>
+  <div id="admin" hidden>
+    <ul id="pending"></ul>
+    <button id="export">Download approved data</button>
+  </div>
+</section>
+
+<section>
+  <h2>About the project</h2>
+  <p>Many rural areas have incomplete digital maps, so local roads, landmarks and facilities are hard to find. This system identifies village resources, records their coordinates and shows them on an interactive map to support planning.</p>
+  <p><strong>Team:</strong> Maria Venisa, Adithya, Aishwarya T S, Akash<br>
+  <strong>Guides:</strong> Mr Kiran BV and Mrs Vidya<br>
+  Department of CSE, Alva’s Institute of Engineering &amp; Technology</p>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
